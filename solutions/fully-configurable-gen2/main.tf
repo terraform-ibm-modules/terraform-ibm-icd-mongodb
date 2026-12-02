@@ -328,8 +328,6 @@ locals {
           service_credential_secret_description       = secret.service_credential_secret_description
           service_credentials_source_service_role_crn = secret.service_credentials_source_service_role_crn
           service_credentials_source_service_crn      = local.mongodb_crn
-          # Gen2 ignores source_service.role.crn, so the role must also be passed as a parameter.
-          # Without this, Reader and Manager secrets are created as Writer.
           service_credentials_parameters = { role_crn = secret.service_credentials_source_service_role_crn }
           secret_type                    = "service_credentials" #checkov:skip=CKV_SECRET_6
         }
