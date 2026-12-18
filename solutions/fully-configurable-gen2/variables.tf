@@ -99,6 +99,13 @@ variable "members" {
   default     = 2
 }
 
+variable "member_zones" {
+  type        = list(string)
+  description = "The zone to place the member in, for example `[\"ca-mon-1\"]`. Supported only when `members` is set to 1. If not set, IBM Cloud chooses the zone. [Learn more](https://cloud.ibm.com/docs/cloud-databases-gen2?topic=cloud-databases-gen2-single-node)"
+  default     = null
+  # Validation is done in the root module
+}
+
 variable "shards" {
   type        = number
   description = "The number of shards to allocate for the MongoDB Enterprise Edition Server (EES) Gen2 instance. Supported only for the `enterprise-sharding-gen2` plan. Default is 1. Supported range is 1–3. Shard count can be increased post-provisioning but cannot be decreased."

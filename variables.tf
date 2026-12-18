@@ -68,6 +68,22 @@ variable "members" {
   # Validation is done in terraform plan phase by IBM provider, so no need to add any extra validation here
 }
 
+variable "member_zones" {
+  type        = list(string)
+  description = "The zone to place the member in, for example `[\"us-south-1\"]`. Supported only for a single-member Gen2 instance (a `-gen2` plan with `members` set to 1). If not set, IBM Cloud chooses the zone. [Learn more](https://cloud.ibm.com/docs/cloud-databases-gen2?topic=cloud-databases-gen2-single-node)"
+  default     = null
+
+  validation {
+    condition     = var.member_zones == null || (local.is_gen2 && var.members == 1)
+    error_message = "`member_zones` is supported only for a Gen2 plan with `members` set to 1."
+  }
+
+  validation {
+    condition     = var.member_zones == null || try(length(var.member_zones) == var.members, false)
+    error_message = "The number of zones in `member_zones` must be equal to `members`."
+  }
+}
+
 variable "cpu_count" {
   type        = number
   description = "Allocated dedicated CPU per member. For shared CPU, set to 0. [Learn more](https://cloud.ibm.com/docs/databases-for-mongodb?topic=databases-for-mongodb-pricing#mongodb-scale-member)"
