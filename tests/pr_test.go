@@ -151,6 +151,32 @@ func TestRunBasicGen2Example(t *testing.T) {
 	assert.NotNil(t, output, "Expected some output")
 }
 
+func TestRunBasicGen2SingleNodeExample(t *testing.T) {
+	t.Parallel()
+
+	latestVersion, _ := GetVersionsGen2("ca-mon", "standard-gen2")
+	// ResourceGroup is intentionally not set so a unique group is created per run for this test.
+	options := testhelper.TestOptionsDefaultWithVars(&testhelper.TestOptions{
+		Testing:            t,
+		TerraformDir:       "examples/basic",
+		Prefix:             "mdb-gen2-sn",
+		BestRegionYAMLPath: regionSelectionPath,
+		TerraformVars: map[string]interface{}{
+			"region":            "ca-mon",
+			"plan":              "standard-gen2",
+			"mongodb_version":   latestVersion,
+			"service_endpoints": "private",
+			"members":           1,
+			"member_zones":      []string{"ca-mon-2"},
+		},
+		CloudInfoService: sharedInfoSvc,
+	})
+
+	output, err := options.RunTestConsistency()
+	assert.Nil(t, err, "This should not have errored")
+	assert.NotNil(t, output, "Expected some output")
+}
+
 // TestMain will be run before any parallel tests, used to read data from yaml for use with tests
 func TestMain(m *testing.M) {
 	var err error
