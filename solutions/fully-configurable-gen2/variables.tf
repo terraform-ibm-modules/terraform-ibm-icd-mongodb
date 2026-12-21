@@ -101,7 +101,7 @@ variable "members" {
 
 variable "member_zones" {
   type        = list(string)
-  description = "The zone to place the member in, for example `[\"ca-mon-1\"]`. Supported only when `members` is set to 1. If not set, IBM Cloud chooses the zone. [Learn more](https://cloud.ibm.com/docs/cloud-databases-gen2?topic=cloud-databases-gen2-single-node)"
+  description = "The availability zone of the single member, for example `[\"eu-de-1\"]`. Only supported for the `enterprise-sharding-gen2` plan with `members` set to 1, `shards` set to 1 and exactly one zone. Cannot be changed after provisioning. [Learn more](https://cloud.ibm.com/docs/cloud-databases-gen2?topic=cloud-databases-gen2-single-node)."
   default     = null
   # Validation is done in the root module
 }

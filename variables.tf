@@ -70,17 +70,12 @@ variable "members" {
 
 variable "member_zones" {
   type        = list(string)
-  description = "The zone to place the member in, for example `[\"us-south-1\"]`. Supported only for a single-member Gen2 instance (a `-gen2` plan with `members` set to 1). If not set, IBM Cloud chooses the zone. [Learn more](https://cloud.ibm.com/docs/cloud-databases-gen2?topic=cloud-databases-gen2-single-node)"
+  description = "The availability zone of the single member, for example `[\"eu-de-1\"]`. Only supported for the `enterprise-sharding-gen2` plan with `members` set to 1, `shards` set to 1 and exactly one zone. Cannot be changed after provisioning. [Learn more](https://cloud.ibm.com/docs/cloud-databases-gen2?topic=cloud-databases-gen2-single-node)."
   default     = null
 
   validation {
-    condition     = var.member_zones == null || (local.is_gen2 && var.members == 1)
-    error_message = "`member_zones` is supported only for a Gen2 plan with `members` set to 1."
-  }
-
-  validation {
-    condition     = var.member_zones == null || try(length(var.member_zones) == var.members, false)
-    error_message = "The number of zones in `member_zones` must be equal to `members`."
+    condition     = var.member_zones == null ? true : (var.plan == "enterprise-sharding-gen2" && (var.shards == null || var.shards == 1) && var.members == 1 && length(var.member_zones) == 1)
+    error_message = "`member_zones` is only supported for the `enterprise-sharding-gen2` plan with `members` set to 1, `shards` set to 1 and exactly one zone. Remove `member_zones`, or use that plan with `members` set to 1 and one zone."
   }
 }
 

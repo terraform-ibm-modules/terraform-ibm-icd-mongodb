@@ -56,15 +56,3 @@ variable "service_endpoints" {
     error_message = "Valid values for service_endpoints are 'public' or 'private'"
   }
 }
-
-variable "members" {
-  type        = number
-  description = "The number of members that are allocated."
-  default     = 3
-}
-
-variable "member_zones" {
-  type        = list(string)
-  description = "The zone to place the member in. Supported only for a single-member Gen2 instance (a `-gen2` plan with `members` set to 1)."
-  default     = null
-}

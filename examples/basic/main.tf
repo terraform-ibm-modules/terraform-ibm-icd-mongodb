@@ -82,8 +82,6 @@ module "database" {
   resource_tags            = var.resource_tags
   service_endpoints        = var.service_endpoints
   member_host_flavor       = local.member_host_flavor
-  members                  = var.members
-  member_zones             = var.member_zones
   deletion_protection      = false
   service_credential_names = local.service_credential_names
 }
