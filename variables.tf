@@ -68,6 +68,17 @@ variable "members" {
   # Validation is done in terraform plan phase by IBM provider, so no need to add any extra validation here
 }
 
+variable "member_zones" {
+  type        = list(string)
+  description = "The availability zone of the single member, for example `[\"eu-de-1\"]`. Only supported for the `enterprise-sharding-gen2` plan with `members` set to 1, `shards` set to 1 and exactly one zone. Cannot be changed after provisioning. [Learn more](https://cloud.ibm.com/docs/cloud-databases-gen2?topic=cloud-databases-gen2-single-node)."
+  default     = null
+
+  validation {
+    condition     = var.member_zones == null ? true : (var.plan == "enterprise-sharding-gen2" && (var.shards == null || var.shards == 1) && var.members == 1 && length(var.member_zones) == 1)
+    error_message = "`member_zones` is only supported for the `enterprise-sharding-gen2` plan with `members` set to 1, `shards` set to 1 and exactly one zone. Remove `member_zones`, or use that plan with `members` set to 1 and one zone."
+  }
+}
+
 variable "cpu_count" {
   type        = number
   description = "Allocated dedicated CPU per member. For shared CPU, set to 0. [Learn more](https://cloud.ibm.com/docs/databases-for-mongodb?topic=databases-for-mongodb-pricing#mongodb-scale-member)"

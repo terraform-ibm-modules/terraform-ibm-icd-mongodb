@@ -276,6 +276,7 @@ resource "ibm_database" "mongodb" {
       }
       members {
         allocation_count = var.members
+        member_zones     = var.member_zones
       }
     }
   }
@@ -299,6 +300,7 @@ resource "ibm_database" "mongodb" {
       }
       members {
         allocation_count = var.members
+        member_zones     = var.member_zones
       }
     }
   }
@@ -319,6 +321,7 @@ resource "ibm_database" "mongodb" {
       }
       members {
         allocation_count = var.members
+        member_zones     = var.member_zones
       }
     }
   }

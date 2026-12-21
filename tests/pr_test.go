@@ -288,7 +288,7 @@ func setupFullyConfigurableGen2Options(t *testing.T, prefix string) (*testschema
 	}
 
 	// Temporary external issues. Hardcoding can be removed when external features are addressed
-	// Hard code region ca-mon, the test function to lookup latest does not work in Montreal, no classic endpoint
+	// Hard code region eu-de, single-node (members = 1 with member_zones) is only available in eu-de
 	// Hard code version 18, because latest can not be looked (see also region)
 	options.TerraformVars = []testschematic.TestSchematicTerraformVar{
 		{Name: "prefix", Value: options.Prefix, DataType: "string"},
@@ -296,10 +296,12 @@ func setupFullyConfigurableGen2Options(t *testing.T, prefix string) (*testschema
 		{Name: "access_tags", Value: permanentResources["accessTags"], DataType: "list(string)"},
 		{Name: "deletion_protection", Value: false, DataType: "bool"},
 		{Name: "existing_resource_group_name", Value: uniqueResourceGroup, DataType: "string"},
-		{Name: "region", Value: "ca-mon", DataType: "string"},
+		{Name: "region", Value: "eu-de", DataType: "string"},
 		{Name: "plan", Value: "enterprise-sharding-gen2", DataType: "string"},
 		{Name: "member_host_flavor", Value: "bx3d.8x40", DataType: "string"},
 		{Name: "shards", Value: 1, DataType: "number"},
+		{Name: "members", Value: 1, DataType: "number"},
+		{Name: "member_zones", Value: []string{"eu-de-1"}, DataType: "list(string)"},
 		{Name: "service_credential_names", Value: serviceCredentialNames, DataType: "list(object)"},
 		{Name: "service_credential_secrets", Value: serviceCredentialSecrets, DataType: "list(object)"},
 		{Name: "existing_secrets_manager_instance_crn", Value: permanentResources["secretsManagerCRN"], DataType: "string"},
